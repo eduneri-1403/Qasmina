@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qasmūna bint Ismā'īl al-Yahūdiyya — A Voz Feminina de al-Andalus | Cátedra de Literatura Hebraica (USP)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        andaluz: {
+                            900: '#0b101b',
+                            800: '#121a2d',
+                            700: '#1b2640',
+                            gold: '#dfb15b',
+                            'gold-light': '#f5d78e',
+                            emerald: '#10b981',
+                            ruby: '#e11d48',
+                            azure: '#38bdf8'
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Amiri', 'Traditional Arabic', 'serif'],
+                        hebrew: ['Frank Ruhl Libre', 'David', 'serif'],
+                        display: ['Cinzel', 'Playfair Display', 'serif'],
+                        sans: ['Outfit', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Frank+Ruhl+Libre:wght@400;700&family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --stage-width: 1280px;
+            --stage-height: 720px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #060911;
+            color: #f1f5f9;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #stage-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #111a2e 0%, #060911 100%);
+        }
+
+        #stage {
+            width: var(--stage-width);
+            height: var(--stage-height);
+            position: relative;
+            background: linear-gradient(135deg, rgba(18, 26, 45, 0.96) 0%, rgba(11, 16, 27, 0.98) 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(223, 177, 91, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            transform-origin: center center;
+        }
+
+        .glass-card {
+            background: rgba(18, 26, 45, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(223, 177, 91, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card-gold {
+            background: rgba(223, 177, 91, 0.14);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(223, 177, 91, 0.45);
+            border-radius: 14px;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 1.85;
+        }
+
+        .hebrew-text {
+            font-family: 'Frank Ruhl Libre', serif;
+            direction: rtl;
+            line-height: 1.7;
+        }
+
+        .arabic-glow {
+            text-shadow: 0 0 18px rgba(223, 177, 91, 0.55);
+        }
+
+        /* Slide Transition System */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.985) translateY(8px);
+            padding: 55px 45px 50px 45px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Background ambient particles */
+        .bg-mesh {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(223, 177, 91, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .arabic-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(223, 177, 91, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        /* Zoomable Interactive Trigger */
+        .zoomable {
+            cursor: zoom-in;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .zoomable:hover {
+            transform: scale(1.015);
+            border-color: rgba(223, 177, 91, 0.85) !important;
+            box-shadow: 0 10px 25px -5px rgba(223, 177, 91, 0.38);
+        }
+
+        /* ========================================================================= */
+        /* MODAL LIGHTBOX COM AMPLITUDE DE TELA E HIERARQUIA TIPOGRÁFICA EXPANDIDA */
+        /* ========================================================================= */
+        #zoom-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 14, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #zoom-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #zoom-modal-container {
+            width: 92vw;
+            max-width: 1100px;
+            max-height: 88vh;
+            background: linear-gradient(145deg, rgba(20, 30, 52, 0.95) 0%, rgba(10, 15, 26, 0.98) 100%);
+            border: 1.5px solid rgba(223, 177, 91, 0.65);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(223, 177, 91, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.96);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #zoom-modal.active #zoom-modal-container {
+            transform: scale(1);
+        }
+
+        /* Tipografia e Escala Confortável dentro do Zoom */
+        #zoom-modal-body {
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: #f1f5f9;
+            overflow-y: auto;
+            padding: 24px 32px;
+        }
+        #zoom-modal-body p {
+            font-size: 1.15rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+        #zoom-modal-body strong {
+            color: #f5d78e;
+            font-weight: 700;
+        }
+        #zoom-modal-body h3, #zoom-modal-body h4 {
+            font-size: 1.4rem;
+            color: #f5d78e;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        #zoom-modal-body ul {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-top: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        #zoom-modal-body li {
+            margin-bottom: 0.5rem;
+        }
+        #zoom-modal-body .arabic-text {
+            font-size: 2.2rem !important;
+            line-height: 2.2 !important;
+            color: #fde68a !important;
+            margin: 1.25rem 0;
+            text-align: right;
+        }
+        #zoom-modal-body .hebrew-text {
+            font-size: 1.45rem !important;
+            line-height: 2 !important;
+            color: #f8fafc !important;
+            margin: 1rem 0;
+            text-align: right;
+        }
+        #zoom-modal-body .text-xs, #zoom-modal-body .text-[11px] {
+            font-size: 1rem !important;
+            line-height: 1.6 !important;
+        }
+        #zoom-modal-body .text-sm {
+            font-size: 1.15rem !important;
+            line-height: 1.8 !important;
+        }
+        #zoom-modal-body img {
+            max-height: 65vh;
+            border-radius: 14px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            border: 1px solid rgba(223, 177, 91, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(223, 177, 91, 0.6);
+            border-radius: 4px;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+<div id="stage-container">
+    <div id="stage">
+        <!-- Background Elements -->
+        <div class="bg-mesh"></div>
+        <div class="arabic-pattern"></div>
+
+        <!-- Top Header Bar -->
+        <header class="absolute top-0 left-0 right-0 h-14 px-8 flex items-center justify-between z-30 border-b border-andaluz-gold/25 bg-andaluz-900/85 backdrop-blur-md">
+            <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-andaluz-gold to-amber-200 flex items-center justify-center text-andaluz-900 font-bold text-xs shadow-md shadow-andaluz-gold/30">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </span>
+                <div>
+                    <h1 class="text-sm font-semibold tracking-wider uppercase text-amber-100 font-display">Literatura Hebraico-Andaluza • al-Andalus</h1>
+                    <p class="text-[11px] text-andaluz-gold/90 font-medium">Universidade de São Paulo (USP) • Cátedra de Literatura Hebraica</p>
+                </div>
+            </div>
+
+            <!-- Header Controls -->
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleTelestrator()" id="btn-telestrator-toggle" title="Ligar / Desligar Caneta Digital (P)" class="px-3.5 py-1 rounded-full bg-andaluz-800/90 border border-andaluz-gold/40 text-andaluz-gold hover:bg-andaluz-gold hover:text-andaluz-900 transition-all text-xs font-bold flex items-center space-x-1.5 shadow">
+                    <i class="fa-solid fa-pen-nib" id="telestrator-icon"></i>
+                    <span id="telestrator-label">Caneta (P): OFF</span>
+                </button>
+
+                <button onclick="toggleAmbientSound()" id="sound-btn" title="Ambiência Andaluz de Água" class="p-2 rounded-lg bg-andaluz-800/70 border border-andaluz-gold/30 text-andaluz-gold hover:bg-andaluz-gold hover:text-andaluz-900 transition-all text-xs">
+                    <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+                </button>
+
+                <button onclick="toggleFullscreen()" title="Tela Cheia (F)" class="p-2 rounded-lg bg-andaluz-800/70 border border-andaluz-gold/30 text-andaluz-gold hover:bg-andaluz-gold hover:text-andaluz-900 transition-all text-xs">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Floating Telestrator Control Toolbar -->
+        <div id="telestrator-toolbar" class="absolute top-16 left-1/2 -translate-x-1/2 z-50 glass-card px-4 py-2 border border-andaluz-gold/60 shadow-2xl rounded-full hidden flex items-center space-x-3">
+            <span class="text-xs font-bold uppercase text-andaluz-gold flex items-center">
+                <i class="fa-solid fa-circle text-rose-500 animate-ping mr-1.5 text-[8px]"></i> Caneta Ativa
+            </span>
+            <div class="h-4 w-[1px] bg-slate-600"></div>
+            <!-- Color Pickers -->
+            <button onclick="setPenColor('#dfb15b')" class="w-5 h-5 rounded-full bg-[#dfb15b] border border-white/60 focus:scale-125 transition-transform" title="Ouro Andaluz"></button>
+            <button onclick="setPenColor('#f43f5e')" class="w-5 h-5 rounded-full bg-[#f43f5e] border border-white/60 focus:scale-125 transition-transform" title="Rubi"></button>
+            <button onclick="setPenColor('#10b981')" class="w-5 h-5 rounded-full bg-[#10b981] border border-white/60 focus:scale-125 transition-transform" title="Esmeralda"></button>
+            <button onclick="setPenColor('#38bdf8')" class="w-5 h-5 rounded-full bg-[#38bdf8] border border-white/60 focus:scale-125 transition-transform" title="Ciano Real"></button>
+            <button onclick="setPenColor('#ffffff')" class="w-5 h-5 rounded-full bg-[#ffffff] border border-white/60 focus:scale-125 transition-transform" title="Branco"></button>
+            <div class="h-4 w-[1px] bg-slate-600"></div>
+            <!-- Clear Button -->
+            <button onclick="clearTelestrator()" class="px-2.5 py-1 rounded text-xs bg-rose-900/70 hover:bg-rose-700 text-rose-200 border border-rose-500/40 transition-all font-semibold">
+                <i class="fa-solid fa-trash-can mr-1"></i>Limpar
+            </button>
+            <!-- Close Button -->
+            <button onclick="toggleTelestrator()" class="px-2.5 py-1 rounded text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all font-bold">
+                <i class="fa-solid fa-xmark mr-1"></i>Desligar (P)
+            </button>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 1: CAPA MAGNA & IDENTIDADE DA POETISA -->
+        <!-- ========================================================================= -->
+        <section class="slide active" id="slide-1">
+            <div class="mt-3 h-full grid grid-cols-12 gap-8 items-center z-10">
+                <div class="col-span-7 flex flex-col justify-center space-y-3.5">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-andaluz-gold/20 border border-andaluz-gold/40 text-andaluz-gold text-xs font-semibold w-max">
+                        <i class="fa-solid fa-moon text-[11px]"></i>
+                        <span>A Única Poetisa Judia da Literatura Hispano-Árabe Medieval</span>
+                    </div>
+
+                    <div>
+                        <h2 class="text-4xl font-bold font-display text-white leading-tight">
+                            Qasmūna bint Ismā'īl <br/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-andaluz-gold via-amber-200 to-amber-400">
+                                al-Yahūdiyya (Sécs. XI–XII)
+                            </span>
+                        </h2>
+                        <p class="arabic-text text-2xl text-andaluz-gold/90 mt-1 arabic-glow">
+                            قَسْمُونة بنت إسماعيل بن بَغْدَالة اليهودي
+                        </p>
+                    </div>
+
+                    <div class="glass-card-gold p-3.5 zoomable" onclick="openZoomModal('Historiografia Feminina e a História Compensatória', this.innerHTML)">
+                        <p class="text-slate-200 text-xs leading-relaxed">
+                            A historiografia medieval sobre as mulheres confronta a escassez documental, configurando o que a crítica denomina <strong>"história compensatória"</strong> — onde apenas figuras excepcionais emergem do silêncio. No apogeu da simbiose judaico-muçulmana em al-Andalus, Qasmūna ergue-se como a <strong>única poetisa judia andalusí</strong> de cuja lavra se conservam composições escritas.
+                        </p>
+                        <span class="text-[11px] text-andaluz-gold flex items-center mt-1.5 font-semibold"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Clique no card para expandir a análise crítica em tela ampla</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-0.5">
+                        <div class="glass-card p-3 border-l-2 border-l-andaluz-gold zoomable" onclick="openZoomModal('Etimologia Filológica e Identidade Híbrida', this.innerHTML)">
+                            <span class="text-[11px] text-slate-400 uppercase tracking-wider block font-bold">Filologia</span>
+                            <span class="text-xs font-semibold text-amber-200">Raiz קסם / Qasmūn</span>
+                            <p class="text-[11px] text-slate-300 mt-1">"Encanto" ou "Face Harmoniosa"</p>
+                        </div>
+                        <div class="glass-card p-3 border-l-2 border-l-emerald-400 zoomable" onclick="openZoomModal('Fontes Históricas Primárias', this.innerHTML)">
+                            <span class="text-[11px] text-slate-400 uppercase tracking-wider block font-bold">Fontes Primárias</span>
+                            <span class="text-xs font-semibold text-emerald-300">Suyūṭī & Maqqarī</span>
+                            <p class="text-[11px] text-slate-300 mt-1">Via <em>Kitāb al-Mughrib</em> (séc. XII)</p>
+                        </div>
+                        <div class="glass-card p-3 border-l-2 border-l-sky-400 zoomable" onclick="openZoomModal('Corpus Poético Preservado', this.innerHTML)">
+                            <span class="text-[11px] text-slate-400 uppercase tracking-wider block font-bold">Corpus Lírico</span>
+                            <span class="text-xs font-semibold text-sky-300">3 Obras Completas</span>
+                            <p class="text-[11px] text-slate-300 mt-1">Árabe clássico e métrica rigorosa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-5 flex justify-center items-center">
+                    <div class="relative group zoomable" onclick="openZoomModal('Retrato Artístico de Qasmūna bint Ismā\'īl al-Yahūdiyya', '<img src=\'./assets/images/qasmuna.jpg\' class=\'max-h-[65vh] rounded-xl shadow-2xl mx-auto\'> <p class=\'text-center text-base text-slate-200 mt-4\'><strong>Qasmūna bint Ismā\'īl al-Yahūdiyya</strong>: Representação e imaginário estético da poetisa judia em al-Andalus. Acervo da Cátedra de Literatura Hebraica da USP.</p>')">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-andaluz-gold via-emerald-500 to-amber-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-75 transition duration-1000 animate-pulse-slow"></div>
+                        <div class="relative w-72 h-[350px] rounded-2xl overflow-hidden glass-card border-2 border-andaluz-gold/50 shadow-2xl">
+                            <img src="./assets/images/qasmuna.jpg" alt="Qasmūna bint Ismā'īl" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105" onerror="this.src='../Plataforma_Web_Literatura_Hebraica_II/Qasmuna bini Ismail al Yahudi.jpg'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-andaluz-900 via-transparent to-transparent opacity-90"></div>
+                            <div class="absolute bottom-3 left-3 right-3 text-center">
+                                <span class="text-sm font-serif text-andaluz-gold italic font-display">"A Gazela e o Espelho do Jardim"</span>
+                                <p class="text-xs text-slate-300 mt-0.5"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Clique na imagem para Zoom HD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                <span>Ref: al-Suyūṭī, <em>Nuzhat al-julasā' fī ash'ār al-nisā'</em>, verbete 30; Gallego (1999), MEAH 48; Martínez Serrano (2020).</span>
+                <span class="text-andaluz-gold font-bold">Slide 1/12</span>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 2 (NOVO): ROTEIRO DE VIDA E OBRA DA PERSONAGEM -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-2">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Biografia & Percurso Pessoal</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Qasmūna: Vida, Ambientação, Afetos e Desejos de uma Mulher em al-Andalus</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Roteiro de Vida & Obra</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-5 my-auto">
+                    <!-- Coluna 1: Origens, Paternidade e Esmerada Educação -->
+                    <div class="col-span-4 glass-card p-4 border-l-4 border-l-andaluz-gold flex flex-col justify-between zoomable" onclick="openZoomModal('Origens Familiares e Pedagogia Paterna', this.innerHTML)">
+                        <div>
+                            <div class="flex items-center space-x-2 text-andaluz-gold mb-1.5">
+                                <i class="fa-solid fa-scroll text-sm"></i>
+                                <span class="text-xs uppercase font-bold tracking-wider">Origens & Linhagem</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">A Esmerada Formação Paterna</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                Nascida em família nobre e abastada (provavelmente na <strong>Córdoba do século XII</strong> ou na Granada zirida), era filha do letrado <strong>Ismā'īl ibn Bagdāla al-Yahūdi</strong>, que sentia verdadeira devoção pela filha e instruiu-a pessoalmente na métrica clássica árabe (*'arūḍ*).
+                            </p>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Sem herdeiros varões para transmitir o ofício, o pai transformou o espaço doméstico em uma academia lírica, praticando o jogo de improvisação e emulação poética mútua.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-andaluz-950/40 border border-andaluz-gold/30 text-xs text-amber-200 italic">
+                            "Recebeu uma esmerada instrução poética da mão de seu pai, que a declarou superior a si próprio." (al-Suyūṭī)
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: Ambientação Doméstica e Companhia da Gazela -->
+                    <div class="col-span-4 glass-card p-4 border-l-4 border-l-emerald-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Ambientação: O Jardim Murado e a Gazela', this.innerHTML)">
+                        <div>
+                            <div class="flex items-center space-x-2 text-emerald-400 mb-1.5">
+                                <i class="fa-solid fa-seedling text-sm"></i>
+                                <span class="text-xs uppercase font-bold tracking-wider">Espaço Vital & Ambientação</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">O Jardim Murado & a Gazela</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                A existência de Qasmūna desenrola-se na intimidade dos <strong>pátios e vergéis murados andaluzes</strong> (*hortus conclusus*). Nesse microcosmo de fontes e laranjeiras, a poetisa convivia com sua gazela de estimação.
+                            </p>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Enxergando no animal seus próprios olhos negros profundos (*al-ḥawar*) e sua solidão esquiva (*al-tawaḥḥush*), ela projeta no mundo natural o conteúdo secreto de sua subjetividade feminina.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 italic">
+                            "Ambas vivem longe do ruído mundano, em soledade sonora, como espíritos afins perante o destino." (Martínez Serrano)
+                        </div>
+                    </div>
+
+                    <!-- Coluna 3: Anseios Amorosos, Espelho e Matrimônio -->
+                    <div class="col-span-4 glass-card p-4 border-l-4 border-l-sky-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Desejos Femininos, Espelho e Casamento', this.innerHTML)">
+                        <div>
+                            <div class="flex items-center space-x-2 text-sky-400 mb-1.5">
+                                <i class="fa-solid fa-heart text-sm"></i>
+                                <span class="text-xs uppercase font-bold tracking-wider">Subjetividade & Desejos</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">A Consciência do Tempo & o Amor</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                Mulher de notável beleza física e sensibilidade, ao contemplar sua imagem no espelho d'água sentiu a urgência da juventude que se esvai sem que um amante colha os frutos de seu pomar maduro.
+                            </p>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Ao ouvir a comovente queixa lírica da filha, seu pai apressou-se em providenciar-lhe um casamento honrado com um nobre consorte, consagrando sua voz sem reprimir seus desejos.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-sky-950/40 border border-sky-500/30 text-xs text-sky-200 italic">
+                            "A queixa lírica revelou a maturidade da mulher e sensibilizou o pai a providenciar seu matrimônio." (al-Maqqarī)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Fontes: Martínez Serrano (2020), <em>eCO</em> 17; Gorgoni (2014); Gallego (1999); Cole (2007).</span>
+                    <span class="text-andaluz-gold font-bold">Slide 2/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 3: GEOGRAFIA & CONTEXTO HISTÓRICO: CÓRDOBA VS GRANADA -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-3">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Contexto Espacial & Dinâmica Urbana</span>
+                        <h2 class="text-2xl font-bold font-display text-white">A Dialética Espacial: A Córdoba do Século XII e a Granada do Século XI</h2>
+                    </div>
+                    <span class="text-xs text-slate-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Centros Culturais de al-Andalus</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6 my-auto items-center">
+                    <div class="col-span-6 glass-card p-2 border border-andaluz-gold/30 rounded-xl overflow-hidden relative group zoomable" onclick="openZoomModal('Mapa Histórico: Divisão Territorial e Centros Literários de al-Andalus', '<img src=\'./assets/images/mapa_taifas.jpg\' class=\'max-h-[65vh] rounded-xl shadow-2xl mx-auto\'> <p class=\'text-center text-base text-slate-200 mt-4\'><strong>Espanha Medieval:</strong> Reinos Taifas, Córdoba, Granada e as rotas de transmissão poética da literatura hispano-árabe e hebraica.</p>')">
+                        <img src="./assets/images/mapa_taifas.jpg" alt="Mapa das Primeiras Taifas" class="w-full h-[290px] object-cover rounded-lg group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-3 left-3 right-3 bg-andaluz-900/90 backdrop-blur-md p-2.5 rounded-lg border border-andaluz-gold/30 text-xs flex justify-between items-center">
+                            <span><i class="fa-solid fa-map-location-dot text-andaluz-gold mr-1.5"></i><strong>Mapa das Taifas:</strong> Clique para Zoom HD</span>
+                            <i class="fa-solid fa-expand text-andaluz-gold"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-span-6 space-y-3">
+                        <div class="glass-card p-3.5 border-l-4 border-l-andaluz-gold zoomable" onclick="openZoomModal('A Hipótese de Córdoba no Século XII', this.innerHTML)">
+                            <h3 class="text-sm font-bold text-amber-200 flex items-center">
+                                <i class="fa-solid fa-landmark mr-2 text-andaluz-gold"></i>
+                                Córdoba do Século XII (Herança Omíada)
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Metrópole de vigorosa tradição bibliófila. A apropriação dos códigos árabes clássicos pelas elites judaicas converteu o espaço doméstico em reduto de formação poética e científica para mulheres de alta estirpe.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-3.5 border-l-4 border-l-emerald-400 zoomable" onclick="openZoomModal('A Hipótese de Granada no Século XI', this.innerHTML)">
+                            <h3 class="text-sm font-bold text-emerald-300 flex items-center">
+                                <i class="fa-solid fa-chess-rook mr-2 text-emerald-400"></i>
+                                Granada do Século XI (Corte Taifa Zirida)
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Reino caracterizado pela diplomacia, liderança de Samuel ha-Nagid e efervescência secular. A porosidade confessional propiciou uma simbiose sem precedentes entre o judaísmo e a alta literatura de matriz árabe.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-3.5 border-l-4 border-l-sky-400 zoomable" onclick="openZoomModal('Plano Urbano de Córdoba Medieval', '<img src=\'./assets/images/plano_cordoba.jpg\' class=\'max-h-[65vh] rounded-xl shadow-2xl mx-auto\'> <p class=\'text-center text-base text-slate-200 mt-4\'><strong>Plano de Córdoba Medieval:</strong> Judería, Pátios Murados e a Topografia Urbana onde floresceu a lírica intimista.</p>')">
+                            <h3 class="text-sm font-bold text-sky-300 flex items-center justify-between">
+                                <span><i class="fa-solid fa-archway mr-2 text-sky-400"></i>Plano Urbano & O Espaço Doméstico</span>
+                                <span class="text-xs text-sky-300 underline"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver Mapa</span>
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Os jardins e vergéis murados onde se cultivava o <em>hortus conclusus</em> e a poética intimista.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Fonte: Melammed (2010), <em>The Jew in Medieval Iberia</em>; Gallego (1999); Pérès, H. (1953), <em>La poésie andalouse</em>.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 3/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 4: HISTORIOGRAFIA & PEDAGOGIA DOMÉSTICA -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-4">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Historiografia & Transmissão Pedagógica</span>
+                        <h2 class="text-2xl font-bold font-display text-white">A Pedagogia Familiar e a Instrução de Ismā'īl ibn Bagdāla</h2>
+                    </div>
+                    <span class="text-xs text-emerald-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Transmissão Letrada</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-5 my-auto">
+                    <div class="col-span-6 glass-card p-4 border-l-4 border-l-emerald-400 flex flex-col justify-between zoomable" onclick="openZoomModal('A Pedagogia Familiar e a Ausência de Varões', this.innerHTML)">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">A Linhagem & O Saber Doméstico</span>
+                            <h3 class="text-base font-bold text-white mt-1">A Transmissão do Ofício Poético</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                Em uma sociedade onde o acesso feminino ao conhecimento formal era restrito ao lar, a formação de Qasmūna foi propiciada pelo convívio com seu pai, <strong>Ismā'īl ibn Bagdāla</strong>, incentivada pela ausência de herdeiros varões na linhagem familiar.
+                            </p>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                A instrução paterna não era passiva: realizava-se através do <strong>repto poético (<em>cap</em> ou <em>ijāza</em>)</strong>, no qual o interlocutor propunha um hemistíquio e exigia que a jovem o completasse imediatamente, preservando rigorosamente o metro e a rima.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2.5 rounded bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 italic">
+                            "Ismā'īl atuou como mentor técnico e avalista social de uma obra cuja excelência rompeu as barreiras de gênero."
+                        </div>
+                    </div>
+
+                    <div class="col-span-6 glass-card p-4 border-l-4 border-l-amber-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Gallego e Garulo: Paradoxo Historiográfico', this.innerHTML)">
+                        <div>
+                            <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Metodologia Crítica (Gallego & Garulo)</span>
+                            <h3 class="text-base font-bold text-white mt-1">O Paradoxo do Silêncio e da Acolhida</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                <strong>María Ángeles Gallego (1999)</strong> e <strong>Teresa Garulo (1986)</strong> iluminam o paradoxo metodológico central de Qasmūna:
+                            </p>
+                            <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
+                                <li><strong>Silêncio Rabínico:</strong> As crônicas hebraicas medievais omitiram completamente a produção poética feminina.</li>
+                                <li><strong>Consagração Árabe:</strong> Os compiladores islâmicos (al-Suyūṭī, al-Maqqarī) preservaram seus versos pelo puro virtuosismo prosódico.</li>
+                                <li><strong>Travessia de Fronteiras:</strong> O domínio do árabe clássico facultava a circulação por esferas culturais compartilhadas.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 p-2.5 rounded bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 italic">
+                            "A métrica de Qasmūna segue os cânones mais exigentes da prosódia árabe clássica ('arūḍ)." (Garulo, 1986)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: Garulo, T. (1986), <em>Dīwān de las poetisas de al-Andalus</em>; Gallego, M.A. (1999), <em>MEAH</em> 48; Melammed (2010).</span>
+                    <span class="text-andaluz-gold font-bold">Slide 4/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 5: HISTORIOGRAFIA & O DEBATE GENEALÓGICO -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-5">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Crítica Textual & Genealogia</span>
+                        <h2 class="text-2xl font-bold font-display text-white">O Enigma da Paternidade: Samuel ha-Nagid vs. Ismā'īl ibn Bagdāla</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Filologia Textual</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-5 my-auto">
+                    <div class="col-span-6 glass-card p-4 border-t-4 border-t-amber-400 flex flex-col justify-between zoomable" onclick="openZoomModal('A Tese Paleográfica de James Bellamy (1983)', this.innerHTML)">
+                        <div>
+                            <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Tese Paleográfica (Séc. XI)</span>
+                            <h3 class="text-base font-bold text-white mt-1">A Conjectura de James Bellamy (1983)</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                <strong>James A. Bellamy</strong> e <strong>David Wasserstein</strong> propuseram que <em>Ismā'īl ibn Bagdāla</em> seria uma corrupção de cópia de <em>Ismā'īl ibn Naghrīlah</em> (Samuel ha-Nagid, 993–1055), vizir judeu de Granada:
+                            </p>
+                            <ul class="text-xs text-slate-300 mt-2 space-y-1 list-disc list-inside">
+                                <li>Ismā'īl é o nome árabe oficial de Samuel ha-Nagid.</li>
+                                <li>Semelhança gráfica dos caracteres árabes manuscritos (بغدالة / نغدالة).</li>
+                                <li>Ambiente palaciano granadino propício à alta erudição lírica.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 p-2.5 rounded bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 italic">
+                            "A tese de Bellamy buscou ancorar a poetisa no círculo cortesão mais proeminente de Granada."
+                        </div>
+                    </div>
+
+                    <div class="col-span-6 glass-card p-4 border-t-4 border-t-sky-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Refutação Histórica e Hipótese de Descendência', this.innerHTML)">
+                        <div>
+                            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Refutação Histórica (Gorgoni & Martínez Serrano)</span>
+                            <h3 class="text-base font-bold text-white mt-1">Incompatibilidade Biográfica e Séc. XII</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                O exame detido das fontes primárias enfraquece a filiação direta de ha-Nagid:
+                            </p>
+                            <ul class="text-xs text-slate-300 mt-2 space-y-1 list-disc list-inside">
+                                <li><strong>Óbito na Infância:</strong> A única filha documentada de Samuel ha-Nagid faleceu em 1044, na mais tenra infância.</li>
+                                <li><strong>Maturidade e Matrimônio:</strong> Qasmūna viveu até a vida adulta, celebrou matrimônio e alcançou plena maturidade autoral.</li>
+                                <li><strong>Século XII:</strong> Al-Suyūṭī e Al-Maqqarī situam-na no séc. VI H. (séc. XII), sendo plausível tratar-se de descendente nobre.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 p-2.5 rounded bg-sky-950/40 border border-sky-500/30 text-xs text-sky-200 italic">
+                            "Qasmūna ergue-se com autonomia estética própria, independentemente da paternidade de ha-Nagid." (Gorgoni, 2014)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: Bellamy (1983), <em>JAOS</em> 103; Gorgoni (2014), <em>Altre Modernità</em>; Martínez Serrano (2020), <em>eCO</em> 17.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 5/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 6: POEMA I NA ÍNTEGRA (O DESAFIO E O ECLIPSE) -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-6">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Corpus Poético • Poema I</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Poema I: O Repto da Ingratidão e a Mecânica do Eclipse</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Leitura & Análise Filológica</span>
+                </div>
+
+                <div class="space-y-3.5 my-auto">
+                    <!-- Verso do Pai -->
+                    <div class="glass-card p-3.5 border-l-4 border-l-slate-400 zoomable" onclick="openZoomModal('Poema I: Mote do Pai (Ismā\'īl)', this.innerHTML)">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">1. A Proposição Paterna (A Ingratidão do Amigo):</span>
+                            <span class="text-xs text-slate-400 font-mono">Métrica: Baḥr al-Ṭawīl</span>
+                        </div>
+                        <p class="arabic-text text-2xl text-slate-200 mt-1.5 font-bold" dir="rtl">
+                            لِي صَاحِبٌ ذُو [...] قَدْ قَابَلَتْ • نَفْعًا بِضُرٍّ وَاسْتَحَلَّتْ حَرَامَهَا
+                        </p>
+                        <p class="text-xs text-amber-300/90 font-mono mt-1">
+                            [Lī ṣāḥibun dhū [...] qad qābalat / nafʿan bi-ḍurrin wa-staḥallat ḥarāma-hā]
+                        </p>
+                        <p class="text-xs text-slate-300 mt-1 italic">
+                            <strong>Tradução:</strong> "Tenho uma amiga que retribuiu o benefício com a injúria, considerando lícito aquilo que lhe era vedado."
+                        </p>
+                    </div>
+
+                    <!-- Arremate de Qasmuna Trilíngue -->
+                    <div class="glass-card p-3.5 border-l-4 border-l-andaluz-gold bg-andaluz-gold/15 zoomable" onclick="openZoomModal('Poema I: Arremate Poético de Qasmūna (Trilíngue)', this.innerHTML)">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-andaluz-gold uppercase tracking-wider">2. A Réplica Instantânea de Qasmūna (Improviso):</span>
+                            <span class="text-xs text-amber-300 font-mono">Improviso Lírico (Badīha)</span>
+                        </div>
+                        
+                        <!-- Árabe Grande com Tashkīl -->
+                        <p class="arabic-text text-3xl text-amber-200 mt-1.5 font-bold arabic-glow" dir="rtl">
+                            كَالشَّمْسِ مِنْهَا الْبَدْرُ يَقْبِسُ نُورَهُ • أَبَدًا وَيَكْسِفُ بَعْدَ ذَلِكَ جِرْمَهَا
+                        </p>
+                        
+                        <!-- Transliteração -->
+                        <p class="text-xs text-amber-300/90 font-mono mt-1">
+                            [Ka-sh-shamsi min-hā l-badru yaqbisu nūra-hū / abadan wa-yaksifu baʿda dhālika jirma-hā]
+                        </p>
+
+                        <!-- Hebraico -->
+                        <p class="hebrew-text text-base text-slate-100 mt-1.5 pt-1.5 border-t border-andaluz-gold/30 font-semibold" dir="rtl">
+                            <strong>עברית:</strong> כַּשֶּׁמֶשׁ אֲשֶׁר מִמֶּנָּה יִשְׁאַב הַיָּרֵחַ אֶת אוֹרוֹ תָּמִיד, וְאַחַר כָּךְ יַקְדִּיר אֶת גּוּפָהּ.
+                        </p>
+
+                        <!-- Tradução em Português -->
+                        <p class="text-xs text-amber-100 mt-1.5 font-semibold">
+                            <strong>Português:</strong> "Como o sol, de quem a lua sempre obtém a sua luz, e logo após eclipsa o próprio corpo do sol!"
+                        </p>
+                    </div>
+
+                    <div class="p-2.5 rounded-lg bg-andaluz-900/80 border border-andaluz-gold/25 text-xs text-slate-300">
+                        <i class="fa-solid fa-circle-check text-andaluz-gold mr-1.5"></i>
+                        <strong>Averiguação Textual:</strong> Ao fundir a agudeza científica da imagem astronômica ao rigor métrico exigido pelo jogo, Qasmūna subverteu uma metáfora clássica já gasta pelo uso. Ismā'īl beijou-lhe a cabeça e declarou-a mais sábia do que ele próprio no manejo do verso árabe.
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: al-Suyūṭī, <em>Nuzhat al-julasā'</em>, p. 65; Nichols (1981), <em>IJMES</em> 13; Gorgoni (2014), p. 213.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 6/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 7: METÁFORA ASTRONÔMICA & SUBVERSÃO DO CÂNONE -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-7">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Análise Filológica & Semiótica</span>
+                        <h2 class="text-2xl font-bold font-display text-white">A Desestabilização do <em>Badr</em>: Ótica Celeste e Ética Humana</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Metáfora Animada</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-8 my-auto items-center">
+                    <!-- Canvas do Eclipse -->
+                    <div class="col-span-5 flex flex-col items-center justify-center">
+                        <div class="relative w-64 h-64 rounded-full glass-card border-2 border-andaluz-gold/50 flex items-center justify-center overflow-hidden shadow-2xl">
+                            <canvas id="eclipseCanvas" width="256" height="256" class="w-full h-full"></canvas>
+                        </div>
+                        <span class="text-xs text-amber-200 mt-2 font-display">A Dinâmica Celeste do Eclipse em Tempo Real</span>
+                    </div>
+
+                    <!-- Explicação Didática da Metáfora -->
+                    <div class="col-span-7 space-y-3">
+                        <div class="glass-card p-3.5 border-l-4 border-l-andaluz-gold zoomable" onclick="openZoomModal('Subversão do Motivo do Badr', this.innerHTML)">
+                            <h3 class="text-sm font-bold text-amber-200">Subversão do Motivo Clássico do <em>Badr</em> (Lua Cheia)</h3>
+                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">
+                                Enquanto a lírica árabe clássica recorria à lua cheia como metáfora estática para a idealização passiva da beleza física, Qasmūna afasta-se desse formalismo decorativo para elaborar uma alegoria conceitual de forte teor dramático e ético.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-3.5 border-l-4 border-l-emerald-400 zoomable" onclick="openZoomModal('Espírito Científico e Inversão de Gênero', this.innerHTML)">
+                            <h3 class="text-sm font-bold text-emerald-300">Espírito Científico & Inversão de Polaridades</h3>
+                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">
+                                A autora compreende o eclipse como interposição corpórea dinâmica: o sol (ativo/doador soberano) é obscurecido pelo próprio corpo devedor (lua/<em>jirm</em>) que dele depende para brilhar, traduzindo as leis da ótica celeste para desvelar a ingratidão nas relações humanas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Motor Vetorial Dinâmico • HTML5 Canvas API nativa; Martínez Serrano (2020).</span>
+                    <span class="text-andaluz-gold font-bold">Slide 7/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 8: POEMA II NA ÍNTEGRA (O ESPELHO E O POMAR MADURO) -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-8">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Corpus Poético • Poema II</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Poema II: O Espelho e o Pomar Maduro (<em>Hortus Conclusus</em>)</h2>
+                    </div>
+                    <span class="text-xs text-emerald-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-emerald-500/30">Leitura & Análise Filológica</span>
+                </div>
+
+                <div class="space-y-3.5 my-auto">
+                    <div class="glass-card p-3.5 border-l-4 border-l-emerald-400 bg-emerald-950/20 zoomable" onclick="openZoomModal('Poema II: O Espelho e o Pomar Maduro (Trilíngue Completo)', this.innerHTML)">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Versos perante o Espelho d'Água:</span>
+                            <span class="text-xs text-emerald-400 font-mono">Metro: Baḥr al-Kāmil</span>
+                        </div>
+                        
+                        <!-- Árabe Grande Tashkīl -->
+                        <p class="arabic-text text-2xl text-emerald-100 mt-1.5 font-bold" dir="rtl">
+                            أَيَا رَوْضَةً قَدْ حَانَ مِنْهَا قِطَافُهَا • وَلَيْسَ يُرَى حَانٍ يَمُدُّ لَهَا يَدَا<br/>
+                            فَوَا أَسَفِي يَمْضِي الشَّבَابُ مُضَيَّعًا • وَيَبْقَى الَّذِي لَمْ أُسَمِّهِ مُفْرَدَا
+                        </p>
+                        
+                        <!-- Transliteração -->
+                        <p class="text-xs text-emerald-300/90 font-mono mt-1">
+                            [Ayā rawḍatan qad ḥāna min-hā qaṭāfu-hā / wa-laysa yurā ḥānin yamuddu la-hā yadā;<br/>
+                            Fa-wā-asafī yamḍī sh-shabābu muḍayyaʿan / wa-yabqā l-ladhī lam usammī-hi mufradā]
+                        </p>
+
+                        <!-- Hebraico -->
+                        <p class="hebrew-text text-base text-slate-100 mt-1.5 pt-1.5 border-t border-emerald-500/30 font-semibold" dir="rtl">
+                            <strong>עברית:</strong> הָהּ, גַּן אֲשֶׁר הִגִּיעַ זְמַן קְטִיפָתוֹ, וְאֵין רוֹאִים אוֹהֵב הַפּוֹשֵׁט אֵלָיו יָד! אֲהָהּ עָלַי, הַנְּעוּרִים חוֹלְפִים לָרִיק, וְזֶה אֲשֶׁר לֹא אֲכַנֶּנּוּ בְּשֵׁם נִשְׁאָר בְּבָדָד.
+                        </p>
+
+                        <!-- Português -->
+                        <p class="text-xs text-slate-200 mt-1.5 italic font-semibold">
+                            <strong>Português:</strong> "Ó jardim cujos frutos já chegaram ao tempo da colheita, mas não se vê amante que estenda até ele a mão! Ai de mim! A juventude esvai-se e dissipa-se, e aquele a quem não quero nomear permanece em dolorosa solidão."
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card p-3 border-l-2 border-l-emerald-400 zoomable" onclick="openZoomModal('O Tropo do Pomar e a Tradição Poética', this.innerHTML)">
+                            <span class="text-xs text-emerald-300 uppercase font-bold block">O Tropo do Jardim Maduro (Rawḍa)</span>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Ao contemplar no espelho a passagem irremediável do tempo sobre sua juventude, a poetisa articula a metáfora bíblica e andaluza do <em>Jardim Fechado</em>, lamentando a ausência do colhedor que desfrute seus frutos.
+                            </p>
+                        </div>
+                        <div class="glass-card p-3 border-l-2 border-l-amber-400 zoomable" onclick="openZoomModal('A Resposta Paterna e o Matrimônio', this.innerHTML)">
+                            <span class="text-xs text-amber-300 uppercase font-bold block">A Mediação Afetiva do Pai</span>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Sensibilizado pela pungência dessa queixa metafórica que encobria o anseio legítimo do matrimônio, Ismā'īl apressou-se a providenciar-lhe um nobre esposo, legitimando socialmente sua subjetividade.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: al-Maqqarī, <em>Nafḥ al-Ṭīb</em>, III, p. 530; Cole, Peter (2007), <em>The Dream of the Poem</em>, p. 364.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 8/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 9: POEMA III NA ÍNTEGRA (A GAZELA NO JARDIM) -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-9">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Corpus Poético • Poema III</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Poema III: A Gazela dos Olhos Negros e o Decreto do Destino</h2>
+                    </div>
+                    <span class="text-xs text-sky-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-sky-500/30">Leitura & Análise Filológica</span>
+                </div>
+
+                <div class="space-y-3.5 my-auto">
+                    <div class="glass-card p-3.5 border-l-4 border-l-sky-400 bg-sky-950/20 zoomable" onclick="openZoomModal('Poema III: A Gazela no Jardim (Trilíngue Completo)', this.innerHTML)">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Solilóquio Lírico com a Gazela:</span>
+                            <span class="text-xs text-sky-400 font-mono">Metro: Baḥr al-Basīṭ</span>
+                        </div>
+                        
+                        <!-- Árabe Grande Tashkīl -->
+                        <p class="arabic-text text-2xl text-sky-100 mt-1.5 font-bold" dir="rtl">
+                            يَا ظَبْيَةً تَرْعَى بِرَوْضٍ دَائِمًا • إِنِّي حَكَيْتُكِ فِي التَّوَحُّشِ وَالْحَوَرِ<br/>
+                            أَمْسَى كِلاَنَا مُفْرَدًا عَنْ صَاحِبٍ • فَعِتَابُنَا أَبَدًا عَلَى حُكْمِ الْقَدَرِ
+                        </p>
+                        
+                        <!-- Transliteração -->
+                        <p class="text-xs text-sky-300/90 font-mono mt-1">
+                            [Yā ẓabyatan tarʿā bi-rawḍin dā'iman / Innī ḥakaytu-ki fī t-tawaḥḥushi wa-l-ḥawari;<br/>
+                            Amsā kilā-nā mufradan ʿan ṣāḥibin / Fa-ʿitābu-nā abadan ʿalā ḥukmi l-qadari]
+                        </p>
+
+                        <!-- Hebraico -->
+                        <p class="hebrew-text text-base text-slate-100 mt-1.5 pt-1.5 border-t border-sky-500/30 font-semibold" dir="rtl">
+                            <strong>עברית:</strong> הוֹי צְבִיָּה הָרוֹעָה בַּגַּן תָּמִיד, הִנֵּה דָּמִיתִי לָךְ בִּבְדִידוּת וּבִשְׁחוֹר-עֵינַיִם. שְׁנֵינוּ עָרַב עָלֵינוּ יוֹם בְּלִי רֵעַ, וְתַלְוּנָתֵנוּ לָעַד עַל גְּזַר-הַגּוֹרָל.
+                        </p>
+
+                        <!-- Português -->
+                        <p class="text-xs text-slate-200 mt-1.5 italic font-semibold">
+                            <strong>Português:</strong> "Ó gazela que pastora continuamente neste jardim: assemelho-me a ti no esquivo isolamento e nos grandes olhos negros e profundos. Ambas caímos na noite sem a companhia de um amigo, e a nossa queixa ergue-se eterna contra a sentença irrevogável do Destino."
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card p-3 border-l-2 border-l-sky-400 zoomable" onclick="openZoomModal('O Conceito de al-Ḥawar na Estética Árabe', this.innerHTML)">
+                            <h4 class="text-xs font-bold text-sky-300">A Estética de <em>al-Ḥawar</em> (الْحَوَر)</h4>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                A identificação com a gazela (<em>gazzella</em>) na escuridão dos olhos e na esquivez (<em>tawaḥḥush</em>) expressa o recolhimento e a reclusão doméstica, suportando a solidão como desígnio inescapável.
+                            </p>
+                        </div>
+                        <div class="glass-card p-3 border-l-2 border-l-amber-400 zoomable" onclick="openZoomModal('A Teologia do Destino (Qadar)', this.innerHTML)">
+                            <h4 class="text-xs font-bold text-amber-300">A Queixa contra o <em>Qadar</em> (الْقَدَر)</h4>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Diferente do tom desafiador de suas contemporâneas muçulmanas, a lírica de Qasmūna pauta-se por uma melancolia discreta e dignidade trágica perante o decreto do Destino.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: al-Suyūṭī, <em>Nuzhat al-julasā'</em>, nº 30; Schippers, Arie (1993), <em>Verse and the Fair Sex</em>.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 9/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 10: LITERATURA COMPARADA & A TRÍADE FEMININA DE AL-ANDALUS -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-10">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Literatura Comparada & Gênero</span>
+                        <h2 class="text-2xl font-bold font-display text-white">A Tríade Feminina de al-Andalus (Séculos X–XII)</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">Vozes & Gênero</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5 my-auto">
+                    <div class="glass-card p-4 border-t-2 border-t-amber-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Esposa de Dunash ben Labrat (Séc. X)', this.innerHTML)">
+                        <div>
+                            <span class="text-[11px] text-amber-400 font-bold uppercase tracking-wider block">Tradição Hebraica (Séc. X)</span>
+                            <h3 class="text-sm font-bold text-white mt-1">Esposa de Dunash ben Labrat</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                Autora anônima dos fragmentos descobertos na <strong>Genizá do Cairo</strong>. Expressa a dor da separação e a promessa de fidelidade do anel na intimidade conjugal.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-amber-950/30 text-xs text-amber-200 italic">
+                            Língua: Hebraico Bíblico com Métrica Árabe Quantitativa.
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 border-t-2 border-t-ruby-400 flex flex-col justify-between zoomable" onclick="openZoomModal('Wallāda e Nazhūn: Tradição Islâmica (Séc. XI)', this.innerHTML)">
+                        <div>
+                            <span class="text-[11px] text-rose-400 font-bold uppercase tracking-wider block">Tradição Islâmica (Séc. XI)</span>
+                            <h3 class="text-sm font-bold text-white mt-1">Wallāda bint al-Mustakfī & Nazhūn</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                Princesa omíada e poetisas de salão cortesão. Poesia pública de liberdade audaciosa, sátira mordaz e desafio explícito às convenções patriarcais e de gênero.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-rose-950/30 text-xs text-rose-200 italic">
+                            Língua: Árabe Clássico / Poesia Amorosa e Invectiva Satírica.
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 border-t-2 border-t-emerald-400 bg-emerald-950/20 flex flex-col justify-between zoomable" onclick="openZoomModal('Qasmūna bint Ismā\'īl: Tradição Judeu-Árabe (Sécs. XI–XII)', this.innerHTML)">
+                        <div>
+                            <span class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider block">Tradição Judeu-Árabe (Sécs. XI–XII)</span>
+                            <h3 class="text-sm font-bold text-white mt-1">Qasmūna bint Ismā'īl</h3>
+                            <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                                A síntese da alta cultura cortesã judaica em língua árabe clássica. Poesia de recolhimento doméstico, melancolia discreta, rigor científico e refinamento supremo.
+                            </p>
+                        </div>
+                        <div class="mt-3 p-2 rounded bg-emerald-950/30 text-xs text-emerald-200 italic">
+                            Língua: Árabe Clássico da Alta Corte (Fuṣḥā).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Ref: Fleischer, E. (1984), <em>Jerusalem Studies</em>; Rubiera, M.J. (1989), <em>Poesía femenina hispanoárabe</em>; Gallego (1999).</span>
+                    <span class="text-andaluz-gold font-bold">Slide 10/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 11: SÍNTESE DIDÁTICA PARA O PROFESSOR E DISCENTES -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-11">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Diretrizes Pedagógicas • FFLCH-USP</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Eixos Hermenêuticos para Debate Universitário em Aula</h2>
+                    </div>
+                    <span class="text-xs text-emerald-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">FFLCH-USP</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5 my-auto">
+                    <div class="glass-card p-4 space-y-2 zoomable" onclick="openZoomModal('1. História Compensatória e Silenciamento Rabínico', this.innerHTML)">
+                        <div class="w-8 h-8 rounded-lg bg-andaluz-gold/20 text-andaluz-gold flex items-center justify-center text-sm font-bold">1</div>
+                        <h3 class="text-sm font-bold text-white">História Compensatória & Silêncio</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Como a escassez documental conforma a "história compensatória" e por que cronistas hebraicos (Moshe ibn Ezra, Sa'adia ibn Danān) silenciaram Qasmūna enquanto os compiladores islâmicos a consagraram?
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-4 space-y-2 zoomable" onclick="openZoomModal('2. Ótica Celeste, Ciência e Agência Poética', this.innerHTML)">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm font-bold">2</div>
+                        <h3 class="text-sm font-bold text-white">Ciência, Eclipse & Agência</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            De que maneira a apropriação da astronomia medieval e a subversão do motivo do <em>badr</em> (lua) expressam a sofisticação intelectual e a agência subjetiva feminina no espaço andalusí?
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-4 space-y-2 zoomable" onclick="openZoomModal('3. Pedagogia Doméstica e Travessia Linguística', this.innerHTML)">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm font-bold">3</div>
+                        <h3 class="text-sm font-bold text-white">Pedagogia Doméstica & Bilinguismo</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Como a formação no reduto familiar e a imersão na língua árabe permitiram à elite judaica feminina ultrapassar fronteiras confessionais que a posteridade tentou delimitar rigidamente?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between text-xs text-slate-400">
+                    <span>Material didático e hermenêutico preparado para a Cátedra de Literatura Hebraica • FFLCH-USP.</span>
+                    <span class="text-andaluz-gold font-bold">Slide 11/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 12: REFERÊNCIAS BIBLIOGRÁFICAS COMPLETAS E VERIFICÁVEIS -->
+        <!-- ========================================================================= -->
+        <section class="slide" id="slide-12">
+            <div class="mt-3 h-full flex flex-col justify-between z-10">
+                <div class="flex items-center justify-between border-b border-andaluz-gold/20 pb-2">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-andaluz-gold font-bold">Documentação & Fontes Verificáveis</span>
+                        <h2 class="text-2xl font-bold font-display text-white">Fontes Primárias e Estudos Críticos para Consulta dos Discentes</h2>
+                    </div>
+                    <span class="text-xs text-amber-300 bg-andaluz-800/80 px-3 py-1 rounded-full border border-andaluz-gold/20">USP • Bibliografia</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-5 my-auto overflow-y-auto max-h-[440px] pr-2">
+                    <!-- Fontes Primárias -->
+                    <div class="col-span-6 glass-card p-4 border-l-4 border-l-amber-400 zoomable" onclick="openZoomModal('Fontes Primárias Árabes Medievais', this.innerHTML)">
+                        <h3 class="text-sm font-bold text-amber-200 flex items-center">
+                            <i class="fa-solid fa-scroll mr-2 text-andaluz-gold"></i>
+                            1. Fontes Primárias Árabes Medievais
+                        </h3>
+                        <ul class="text-xs text-slate-300 mt-2 space-y-2">
+                            <li>• <strong>Al-Suyūṭī, Jalāl al-Dīn</strong> (1445–1505). <em>Nuzhat al-julasā' fī ash'ār al-nisā'</em> [نزهة الجلساء في أشعار النساء]. Ed. Ṣalāḥ al-Dīn al-Munajjid. Beirute: Dār al-Kitāb al-Jadīd, 1978, verbete nº 30, pp. 65-66.</li>
+                            <li>• <strong>Al-Maqqarī, Aḥmad ibn Muḥammad</strong> (1578–1632). <em>Nafḥ al-Ṭīb min Ghuṣn al-Andalus al-Raṭīb</em>. Ed. Iḥsān 'Abbās. Beirute: Dār Ṣādir, 1968, Vol. III, p. 530.</li>
+                            <li>• <strong>Ibn Sa'īd al-Maghribī</strong> (1213–1286). <em>Kitāb al-Mughrib fī Ḥulā al-Maghrib</em>. Ed. Shawqī Dayyif. Cairo: Dār al-Ma'ārif, 1953.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Estudos Críticos -->
+                    <div class="col-span-6 glass-card p-4 border-l-4 border-l-emerald-400 zoomable" onclick="openZoomModal('Estudos Críticos e Artigos Revisados por Pares', this.innerHTML)">
+                        <h3 class="text-sm font-bold text-emerald-300 flex items-center">
+                            <i class="fa-solid fa-graduation-cap mr-2 text-emerald-400"></i>
+                            2. Estudos Críticos Especializados
+                        </h3>
+                        <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
+                            <li>• <strong>BELLAMY, James A.</strong> Qasmuna the Poetess: Who Was She?. <em>Journal of the American Oriental Society (JAOS)</em>, v. 103, n. 2, p. 423-424, 1983.</li>
+                            <li>• <strong>GALLEGO, María Ángeles.</strong> Approaches to the Study of Muslim and Jewish Women in Medieval Iberian Peninsula: The Poetess Qasmuna bat Isma`il. <em>MEAH</em>, Secc. Hebreo, Granada, v. 48, p. 63-75, 1999.</li>
+                            <li>• <strong>GORGONI, Francesca.</strong> Qasmūna bint Isma'il bin Bagdalla al-Yahūdi: frammenti di poesia araba andalusa secondo le fontes arabe. <em>Altre Modernità</em>, Milão, n. 5, p. 210-220, 2014.</li>
+                            <li>• <strong>MARTÍNEZ SERRANO, Leonor María.</strong> Qasmūna bint Isma‘il, amazona de la poesía hispano-hebrea en lengua árabe del siglo XII. <em>eCO: Revista Digital de Educación y Formación del Profesorado</em>, Córdoba, n. 17, p. 1-11, 2020.</li>
+                            <li>• <strong>MELAMMED, Renée Levine.</strong> The Jewish Woman in Medieval Iberia. In: COHEN, J. (org.). <em>The Jew in Medieval Iberia, 1100-1500</em>, p. 253-284, 2010.</li>
+                            <li>• <strong>NICHOLS, James Mansfield.</strong> The Arabic Verses of Qasmūna Bint Ismā'il ibn Bagdālah. <em>IJMES</em>, v. 13, n. 2, p. 155-158, 1981.</li>
+                            <li>• <strong>GARULO, Teresa.</strong> <em>Dīwān de las poetisas de al-Andalus</em>. Madri: Ediciones Hiperión, 1986.</li>
+                            <li>• <strong>COLE, Peter.</strong> <em>The Dream of the Poem</em>. Princeton: Princeton University Press, 2007.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-2 border-t border-andaluz-gold/20 flex justify-between items-center text-xs text-slate-400">
+                    <span class="text-amber-200 font-semibold"><i class="fa-solid fa-file-lines text-andaluz-gold mr-1.5"></i>Dossiê Filológico: <code>dossie_academico_qasmuna.md</code></span>
+                    <button onclick="goToSlide(1)" class="px-3.5 py-1 bg-andaluz-gold text-andaluz-900 rounded-lg text-xs font-bold hover:bg-amber-300 transition-all flex items-center">
+                        <i class="fa-solid fa-arrow-rotate-left mr-1.5"></i> Voltar ao Início
+                    </button>
+                    <span class="text-andaluz-gold font-bold">Slide 12/12</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation Controls -->
+        <footer class="absolute bottom-0 left-0 right-0 h-13 px-8 flex items-center justify-between z-30 border-t border-andaluz-gold/20 bg-andaluz-900/85 backdrop-blur-md">
+            <div class="flex items-center space-x-2">
+                <button onclick="prevSlide()" class="px-3.5 py-1 rounded-lg bg-andaluz-800/80 border border-andaluz-gold/30 text-andaluz-gold hover:bg-andaluz-gold hover:text-andaluz-900 transition-all text-xs flex items-center space-x-1">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Anterior</span>
+                </button>
+                <button onclick="nextSlide()" class="px-3.5 py-1 rounded-lg bg-andaluz-gold text-andaluz-900 font-bold hover:bg-amber-300 transition-all text-xs flex items-center space-x-1 shadow-md shadow-andaluz-gold/20">
+                    <span>Próximo</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Slide Indicator Dots -->
+            <div class="flex items-center space-x-2" id="slide-indicators"></div>
+
+            <div class="text-xs text-slate-300 font-medium">
+                Slide <span id="current-slide-num" class="text-amber-200 font-bold">1</span> de <span id="total-slides-num" class="text-slate-200">12</span>
+            </div>
+        </footer>
+
+        <!-- Telestrator Overlay Canvas -->
+        <canvas id="telestrator-canvas" class="absolute inset-0 z-40 pointer-events-none"></canvas>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL DE ZOOM / LIGHTBOX INTERATIVO COM AMPLITUDE DE TELA -->
+<!-- ========================================================================= -->
+<div id="zoom-modal" onclick="closeZoomModal(event)">
+    <div id="zoom-modal-container" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between border-b border-andaluz-gold/40 px-8 py-4 bg-andaluz-900/90">
+            <h3 id="zoom-modal-title" class="text-xl font-bold font-display text-amber-200 flex items-center">
+                <i class="fa-solid fa-magnifying-glass mr-2.5 text-andaluz-gold"></i>
+                Detalhes Expandidos
+            </h3>
+            <button onclick="closeZoomModal()" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-white border border-slate-700 transition-all text-sm font-bold flex items-center space-x-1">
+                <i class="fa-solid fa-xmark mr-1"></i> Fechar [ESC]
+            </button>
+        </div>
+        <div id="zoom-modal-body" class="space-y-4">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+        <div class="px-8 py-3.5 border-t border-andaluz-gold/30 bg-andaluz-900/90 flex justify-between items-center text-xs text-slate-400">
+            <span>Cátedra de Literatura Hebraica • FFLCH-USP</span>
+            <button onclick="closeZoomModal()" class="px-5 py-1.5 rounded-lg bg-andaluz-gold text-andaluz-900 text-xs font-bold hover:bg-amber-300 transition-all shadow-md">
+                Fechar Zoom [ESC]
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- JAVASCRIPT: ENGINE DE APRESENTAÇÃO, CANVAS ANIMATIONS & TELESTRATOR CONTROLS -->
+<!-- ========================================================================= -->
+<script>
+    // State
+    let currentSlide = 1;
+    const totalSlides = 12;
+    let isDrawing = false;
+    let telestratorActive = false;
+    let currentPenColor = '#dfb15b';
+    let currentPenWidth = 4;
+
+    function resizeStage() {
+        const stage = document.getElementById('stage');
+        const container = document.getElementById('stage-container');
+        const scaleX = container.clientWidth / 1280;
+        const scaleY = container.clientHeight / 720;
+        const scale = Math.min(scaleX, scaleY, 1.25);
+        stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', resizeStage);
+    window.addEventListener('load', resizeStage);
+
+    function showSlide(index) {
+        if (index < 1 || index > totalSlides) return;
+        currentSlide = index;
+
+        document.querySelectorAll('.slide').forEach((slide, i) => {
+            slide.classList.toggle('active', i + 1 === currentSlide);
+        });
+
+        document.getElementById('current-slide-num').textContent = currentSlide;
+        updateIndicators();
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function goToSlide(index) {
+        showSlide(index);
+    }
+
+    function buildIndicators() {
+        const container = document.getElementById('slide-indicators');
+        container.innerHTML = '';
+        for (let i = 1; i <= totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === currentSlide ? 'bg-andaluz-gold w-5' : 'bg-slate-600 hover:bg-slate-400'}`;
+            dot.onclick = () => goToSlide(i);
+            container.appendChild(dot);
+        }
+    }
+
+    function updateIndicators() {
+        const dots = document.getElementById('slide-indicators').children;
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].className = `w-2 h-2 rounded-full transition-all duration-300 ${i + 1 === currentSlide ? 'bg-andaluz-gold w-5' : 'bg-slate-600 hover:bg-slate-400'}`;
+        }
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (document.getElementById('zoom-modal').classList.contains('active')) {
+            if (e.key === 'Escape') closeZoomModal();
+            return;
+        }
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            prevSlide();
+        } else if (e.key === 'Home') {
+            goToSlide(1);
+        } else if (e.key === 'End') {
+            goToSlide(totalSlides);
+        } else if (e.key.toLowerCase() === 'f') {
+            toggleFullscreen();
+        } else if (e.key.toLowerCase() === 'p') {
+            toggleTelestrator();
+        }
+    });
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => alert(err.message));
+        } else {
+            document.exitFullscreen();
+        }
+    }
+
+    // Telestrator Control
+    function toggleTelestrator() {
+        telestratorActive = !telestratorActive;
+        const canvas = document.getElementById('telestrator-canvas');
+        const toolbar = document.getElementById('telestrator-toolbar');
+        const btnToggle = document.getElementById('btn-telestrator-toggle');
+        const label = document.getElementById('telestrator-label');
+
+        if (telestratorActive) {
+            canvas.style.pointerEvents = 'auto';
+            canvas.style.cursor = 'crosshair';
+            toolbar.classList.remove('hidden');
+            btnToggle.classList.add('bg-andaluz-gold', 'text-andaluz-900');
+            btnToggle.classList.remove('bg-andaluz-800/90', 'text-andaluz-gold');
+            label.textContent = 'Caneta (P): ON';
+        } else {
+            canvas.style.pointerEvents = 'none';
+            canvas.style.cursor = 'default';
+            toolbar.classList.add('hidden');
+            btnToggle.classList.remove('bg-andaluz-gold', 'text-andaluz-900');
+            btnToggle.classList.add('bg-andaluz-800/90', 'text-andaluz-gold');
+            label.textContent = 'Caneta (P): OFF';
+        }
+    }
+
+    function setPenColor(color) {
+        currentPenColor = color;
+    }
+
+    function clearTelestrator() {
+        const canvas = document.getElementById('telestrator-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    const tCanvas = document.getElementById('telestrator-canvas');
+    tCanvas.width = 1280;
+    tCanvas.height = 720;
+    const tCtx = tCanvas.getContext('2d');
+    let lastX = 0, lastY = 0;
+
+    tCanvas.addEventListener('mousedown', (e) => {
+        if (!telestratorActive) return;
+        isDrawing = true;
+        const rect = tCanvas.getBoundingClientRect();
+        const scale = 1280 / rect.width;
+        lastX = (e.clientX - rect.left) * scale;
+        lastY = (e.clientY - rect.top) * scale;
+    });
+
+    tCanvas.addEventListener('mousemove', (e) => {
+        if (!isDrawing || !telestratorActive) return;
+        const rect = tCanvas.getBoundingClientRect();
+        const scale = 1280 / rect.width;
+        const currentX = (e.clientX - rect.left) * scale;
+        const currentY = (e.clientY - rect.top) * scale;
+
+        tCtx.strokeStyle = currentPenColor;
+        tCtx.lineWidth = currentPenWidth;
+        tCtx.lineCap = 'round';
+        tCtx.shadowColor = currentPenColor;
+        tCtx.shadowBlur = 6;
+        tCtx.beginPath();
+        tCtx.moveTo(lastX, lastY);
+        tCtx.lineTo(currentX, currentY);
+        tCtx.stroke();
+
+        lastX = currentX;
+        lastY = currentY;
+    });
+
+    window.addEventListener('mouseup', () => isDrawing = false);
+
+    // Zoom Lightbox com Amplitude e Tipografia Enriquecida
+    function openZoomModal(title, contentHtml) {
+        const modal = document.getElementById('zoom-modal');
+        document.getElementById('zoom-modal-title').innerHTML = `<i class="fa-solid fa-magnifying-glass mr-2.5 text-andaluz-gold"></i> ${title}`;
+        document.getElementById('zoom-modal-body').innerHTML = contentHtml;
+        modal.classList.add('active');
+    }
+
+    function closeZoomModal() {
+        const modal = document.getElementById('zoom-modal');
+        modal.classList.remove('active');
+    }
+
+    // Canvas Metaphor: Eclipse
+    function initEclipseAnimation() {
+        const canvas = document.getElementById('eclipseCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let angle = 0;
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = 128, cy = 128;
+
+            const bgGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 120);
+            bgGrad.addColorStop(0, 'rgba(223, 177, 91, 0.2)');
+            bgGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 256, 256);
+
+            // Sun Core
+            ctx.save();
+            ctx.shadowColor = '#dfb15b';
+            ctx.shadowBlur = 25;
+            const sunGrad = ctx.createRadialGradient(cx, cy, 5, cx, cy, 45);
+            sunGrad.addColorStop(0, '#fff5cc');
+            sunGrad.addColorStop(0.6, '#dfb15b');
+            sunGrad.addColorStop(1, '#946313');
+            ctx.fillStyle = sunGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Sun Rays
+            ctx.strokeStyle = 'rgba(223, 177, 91, 0.35)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 16; i++) {
+                const rayAngle = (i * Math.PI / 8) + (angle * 0.2);
+                ctx.beginPath();
+                ctx.moveTo(cx + Math.cos(rayAngle) * 49, cy + Math.sin(rayAngle) * 49);
+                ctx.lineTo(cx + Math.cos(rayAngle) * (66 + Math.sin(angle * 3 + i) * 5), cy + Math.sin(rayAngle) * (66 + Math.sin(angle * 3 + i) * 5));
+                ctx.stroke();
+            }
+
+            // Moon
+            const orbitR = 60;
+            const moonX = cx + Math.cos(angle) * orbitR;
+            const moonY = cy + Math.sin(angle) * (orbitR * 0.4);
+
+            ctx.save();
+            ctx.shadowColor = '#000000';
+            ctx.shadowBlur = 15;
+            ctx.fillStyle = '#0a0e17';
+            ctx.strokeStyle = 'rgba(223, 177, 91, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 36, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            angle += 0.02;
+            requestAnimationFrame(render);
+        }
+        render();
+    }
+
+    // Audio Ambience
+    let audioCtx = null;
+    let isPlayingSound = false;
+
+    function toggleAmbientSound() {
+        const icon = document.getElementById('sound-icon');
+        if (!isPlayingSound) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            startWaterAmbience();
+            isPlayingSound = true;
+            icon.className = 'fa-solid fa-volume-high';
+        } else {
+            if (audioCtx) audioCtx.suspend();
+            isPlayingSound = false;
+            icon.className = 'fa-solid fa-volume-xmark';
+        }
+    }
+
+    function startWaterAmbience() {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 450;
+        filter.Q.value = 3.0;
+
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.03;
+
+        whiteNoise.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        whiteNoise.start(0);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        buildIndicators();
+        resizeStage();
+        initEclipseAnimation();
+    });
+</script>
+
+</body>
+</html>
